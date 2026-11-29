@@ -1,0 +1,12 @@
+{
+  "name": "murtaza",
+  "short_name": "murtaza",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fcfcfc",
+  "theme_color": "#fcfcfc",
+  "icons": [
+    { "src": "/icon-m-180.png?v=3", "sizes": "180x180", "type": "image/png" },
+    { "src": "/icon-m.png?v=3", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
