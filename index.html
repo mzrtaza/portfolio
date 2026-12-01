@@ -54,6 +54,12 @@
   .links a{color:var(--muted);background-image:linear-gradient(var(--text),var(--text));background-size:0 1px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .25s ease,color .2s}
   .links a:hover{color:var(--text);background-size:100% 1px}
 
+  .all{display:inline-block;margin-top:14px;color:var(--faint);font-size:13px;transition:color .2s}
+  .all:hover{color:var(--text)}
+  .all .arrow{display:inline-block;transition:transform .2s ease}
+  .all:hover .arrow{transform:translateX(2px)}
+  .back{color:var(--faint);font-size:13px;display:inline-block;margin-bottom:20px;transition:color .2s}
+  .back:hover{color:var(--text)}
   footer{margin-top:72px;color:var(--faint);font-size:13px}
   :focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:6px}
 
@@ -86,30 +92,20 @@
   <section class="in" style="animation-delay:.16s">
     <h2>Projects</h2>
     <ul>
-      <li><a class="item" href="https://pore-omega.vercel.app" target="_blank" rel="noopener">
-        <span class="name">pore</span><span class="meta"><i class="live"></i>Live<span class="arrow">↗</span></span>
-        <span class="desc">Checks skincare and makeup ingredients for pore-clogging risk</span>
-      </a></li>
       <li><a class="item" href="driver-bot.html">
         <span class="name">Driverbot</span><span class="meta"><i class="live"></i>Tested<span class="arrow">→</span></span>
         <span class="desc">An AI assistant that watches delivery vans and alerts the team</span>
       </a></li>
-      <li><a class="item" href="https://waqarmmurtaza-dev.github.io/hiway-keychain/" target="_blank" rel="noopener">
-        <span class="name">Targa</span><span class="meta"><i class="live"></i>Live<span class="arrow">↗</span></span>
-        <span class="desc">Turns an Italian number plate into a 3D-printable keychain</span>
+      <li><a class="item" href="https://pore-omega.vercel.app" target="_blank" rel="noopener">
+        <span class="name">pore</span><span class="meta"><i class="live"></i>Live<span class="arrow">↗</span></span>
+        <span class="desc">Checks skincare and makeup ingredients for pore-clogging risk</span>
       </a></li>
-      <li><a class="item" href="newsbot.html">
-        <span class="name">Newsbot</span><span class="meta"><i class="live"></i>Daily<span class="arrow">→</span></span>
-        <span class="desc">A calm news digest on Telegram, a few big stories every morning</span>
-      </a></li>
-      <li><div class="item">
-        <span class="name">Hush</span><span class="meta"><i class="wip"></i>Building<span></span></span>
-        <span class="desc">Something for small service businesses</span>
-      </div></li>
       <li><div class="item">
         <span class="name">Chalk</span><span class="meta"><i class="wip"></i>Building<span></span></span>
+        <span class="desc">An AI teacher that explains things on a whiteboard</span>
       </div></li>
     </ul>
+    <a class="all" href="/projects/">View all projects <span class="arrow">→</span></a>
   </section>
 
   <section class="in" style="animation-delay:.24s">
