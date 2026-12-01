@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flightbot · Murtaza</title>
+<link rel="icon" href="/icon-m.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="/icon-m.png?v=3" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/icon-m-180.png?v=3">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="murtaza">
+<meta name="description" content="Flightbot. Watches Ryanair prices and sends a Telegram message when a flight gets cheap, built by Murtaza.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#fcfcfc;--text:#171717;--muted:#6f6f6f;--faint:#a3a3a3;--line:#ececec;--hover:#f3f3f3;--card:#fff;--bubble:#eef6ff}
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#111;--text:#ededed;--muted:#a1a1a1;--faint:#666;--line:#222;--hover:#1a1a1a;--card:#161616;--bubble:#1b2633}
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font:400 15px/1.65 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+  main{max-width:560px;margin:0 auto;padding:96px 24px 80px}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--text);color:var(--bg)}
+  .in{opacity:0;transform:translateY(6px);animation:in .6s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes in{to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.in{animation:none;opacity:1;transform:none}}
+
+  .back{color:var(--muted);display:inline-flex;gap:6px;transition:color .2s}
+  .back span{display:inline-block;transition:transform .2s}
+  .back:hover{color:var(--text)}.back:hover span{transform:translateX(-2px)}
+
+  h1{font-size:15px;font-weight:500;margin-top:40px}
+  .sub{color:var(--muted)}
+  p{color:var(--muted);margin-top:16px;max-width:46ch}
+  h2{font-size:15px;font-weight:500;margin:52px 0 12px}
+
+  /* example Telegram message */
+  .chat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .chat .who{font-size:13px;color:var(--faint);margin-bottom:10px;display:flex;justify-content:space-between}
+  .bubble{background:var(--bubble);border-radius:12px 12px 12px 4px;padding:12px 14px;font-size:14px;line-height:1.55}
+  .bubble b{font-weight:500}
+  .bubble div+div{margin-top:8px}
+  .bubble .read{color:#2f81f7}
+  .bubble .small{color:var(--muted);font-size:13px}
+  .note{font-size:13px;color:var(--faint);margin-top:8px}
+
+  ol{list-style:none;counter-reset:s}
+  ol li{display:grid;grid-template-columns:28px 1fr;padding:10px 0;border-top:1px solid var(--line);color:var(--muted)}
+  ol li:first-child{border-top:0}
+  ol li:before{counter-increment:s;content:counter(s);color:var(--faint)}
+  ol li b{color:var(--text);font-weight:500}
+
+  .stack{display:flex;flex-wrap:wrap;gap:8px}
+  .stack span{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+
+  footer{margin-top:72px;color:var(--faint);font-size:13px}
+  :focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+<main>
+  <a class="back in" href="/"><span>←</span> Murtaza</a>
+
+  <section class="in" style="animation-delay:.06s">
+    <h1>Flightbot</h1>
+    <p class="sub" style="margin-top:0">Personal tool, checking every 30 minutes</p>
+    <p>Cheap flights to Italy appear and disappear at random, and nobody can refresh Ryanair all day. So I built a bot that does it for me. It watches the routes and dates I choose and sends me a Telegram message with a booking link the moment a flight drops under my price.</p>
+  </section>
+
+  <section class="in" style="animation-delay:.14s">
+    <h2>What a message looks like</h2>
+    <div class="chat">
+      <div class="who"><span>flightbot</span><span>19:15</span></div>
+      <div class="bubble">
+        <div><b>Going out. Flights to Bergamo or Malpensa under £25</b></div>
+        <div>🆕 <b>Tue 22 Dec</b> · Manchester → Bergamo<br>21:35 · <b>£19.23</b><br><span class="read">Book on Ryanair</span></div>
+        <div class="small">Checked 19:15. Cheap fares sell out fast, so confirm the price before paying.</div>
+      </div>
+    </div>
+    <p class="note">An example. It also says when a price drops further, and when a flight has gone.</p>
+  </section>
+
+  <section class="in" style="animation-delay:.22s">
+    <h2>How it works</h2>
+    <ol>
+      <li><span><b>Scans</b> Ryanair's own fares for every day in my window, from Manchester and Liverpool to Bergamo and Malpensa, and back</span></li>
+      <li><span><b>Keeps</b> only flights under my price that aren't leaving in the next two hours</span></li>
+      <li><span><b>Compares</b> with the last check, so each flight is marked new, cheaper, still there or gone</span></li>
+      <li><span><b>Sends</b> the result to Telegram with a link that opens Ryanair with the date already filled in</span></li>
+      <li><span><b>Runs itself</b> every 30 minutes on GitHub Actions, so my laptop can stay off</span></li>
+    </ol>
+  </section>
+
+  <section class="in" style="animation-delay:.3s">
+    <h2>What I had to solve</h2>
+    <p style="margin-top:0">The rule from the start was no fake or out-of-date flights. Prices only come from Ryanair, and if Ryanair can't be reached the bot warns me instead of guessing. Ryanair also blocks scripts from its exact booking check, so I tested several approaches, checked the bot's prices against the website by hand, and found its fare scan lands within about £1.50 of the real price.</p>
+  </section>
+
+  <section class="in" style="animation-delay:.38s">
+    <h2>Built with</h2>
+    <div class="stack"><span>Python</span><span>Telegram Bot API</span><span>Ryanair fare data</span><span>GitHub Actions</span></div>
+  </section>
+
+  <footer class="in" style="animation-delay:.46s">© murtaza</footer>
+</main>
+</body>
+</html>
